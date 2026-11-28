@@ -137,13 +137,19 @@ Version canonique du site : `https://www.teamblender.io` (avec `www`). Depuis le
 Fait le 2026-11-25 (frontend #123 et #124, en production) : offres balisées sur `/pricing`, URL anglaises traduites, image de partage par langue, `llms.txt` avec faits clés, offres et défis, un seul H1 sur `/demo`, catalogue public des 10 défis (`/fr/defis`, `/en/team-challenges`) relié au menu, au pied de page et à l'accueil.
 
 - [ ] Contrôle en production après #123 et #124 : parcours manager (login → accueil → session builder) et participant (rejoindre → défi en cours), en FR et EN, clair et sombre, mobile et desktop. Non fait sur la preview
+  - [x] Partie publique (2026-11-28) : accueil, tarifs, catalogue des défis, guides, démo, login et espace participant répondent en 200 en FR et EN, clair et sombre, mobile et desktop, sans erreur console ni débordement horizontal ; `llms.txt`, sitemap et robots OK
+  - [ ] Parcours connecté (login → session builder, rejoindre → défi en cours) : demande un compte manager de production, à faire à la main
 - [ ] Faire relire la version arabe du catalogue des défis (`lib/i18n/dictionaries/ar/challengeCatalog.js`) avec les autres traductions arabes
 - [ ] Une fois les fiches Capterra, G2, Product Hunt ou Crunchbase créées (voir « Premiers liens entrants ») : ajouter leurs URL au `sameAs` du bloc `Organization` (`lib/structuredData.js`) ; aujourd'hui seule la page LinkedIn y figure
 - [ ] Page « À propos » : qui est derrière TeamBlender, où, depuis quand, entité juridique. Les moteurs de réponse IA s'appuient sur ces faits pour citer une marque
 - [ ] Guides plus longs (plus de 1 200 mots, contre environ 520 aujourd'hui) avec une réponse directe sous le H1 : idées de team building à distance, brise-glace en réunion, team building gratuit, séminaire
+  - [x] Branche frontend `claude/cool-archimedes-cigkjk` (2026-11-28) : 4 nouveaux guides, 1 180 à 1 440 mots en FR et EN (`/fr/team-building/idees-a-distance`, `brise-glace-reunion`, `gratuit`, `seminaire` ; `/en/team-building/remote-ideas`, `meeting-icebreakers`, `free`, `company-offsite`), liens vers les fiches défis, sitemap passé à 46 URL
+  - [ ] Relire le contenu (ton, exactitude des durées et des offres), ouvrir la PR et fusionner
+  - [ ] Version arabe (`lib/i18n/dictionaries/ar/teamBuildingGuides.js`) à ajouter à la relecture des traductions arabes
+  - [ ] Après mise en production : demander l'indexation des 8 nouvelles URL dans Search Console
 - [ ] Décider si le H1 de l'accueil doit contenir « team building » (aujourd'hui « Créez de la cohésion dans vos équipes hybrides ou distribuées », alors que le titre de la page cible « team building »)
 - [ ] Performance : les pages publiques ne sont jamais mises en cache (`cache-control: private, no-store`, le layout lit `headers()`), et l'accueil charge environ 1,4 Mo de JavaScript non compressé. Chantier : pages publiques statiques avec revalidation (ISR) via un segment `[locale]`, sections statiques de l'accueil en composants serveur
-- [ ] GitHub : supprimer les branches frontend `claude/blissful-wozniak-p0hpij`, `feature/seo-geo-quick-wins` et `feature/challenge-catalog` (PR fusionnées ; la session Claude n'a pas pu les supprimer)
+- [ ] GitHub : supprimer les branches frontend `claude/blissful-wozniak-p0hpij`, `feature/seo-geo-quick-wins` et `feature/challenge-catalog` (PR fusionnées ; les sessions Claude ne peuvent pas les supprimer, le proxy git n'autorise que leur propre branche : à faire depuis GitHub)
 
 ### Requête de marque « TeamBlender » (se distinguer de Blender 3D)
 

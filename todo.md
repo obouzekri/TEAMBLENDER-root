@@ -102,7 +102,9 @@ La PR #116 a été fusionnée le 2026-11-24 sans passer par la preview ni par un
   - [x] `/en/demo` : le compteur affiche « Showing 2 of 2 sessions », le filtre Période a une flèche (plus de « Period+ »)
   - [x] Pied de page : `contact@teamblender.io` cliquable, lien LinkedIn vers la page publique
   - [x] `/en/politique-confidentialite` redirige vers `/en/confidentialite`
-- [ ] Parcours manager (login → accueil → session builder) et participant (rejoindre → défi en cours) en production : il faut un compte manager de test (`SMOKE_MANAGER_EMAIL` / `SMOKE_MANAGER_PASSWORD`)
+- [x] Parcours manager (connexion → accueil avec le guide de démarrage → Session Builder) et participant (rejoindre avec le code → espace participant → « Rejoindre » → défi Phrase Mystère) vérifiés en production le 2026-11-28, sans erreur de page ni réponse 5xx, avec le compte de test `othmanebouzekri+smoke@gmail.com`. Les sessions et participants créés par le test ont été supprimés
+- [ ] Ranger le mot de passe du compte de test dans un gestionnaire de mots de passe, puis dans les variables `SMOKE_MANAGER_EMAIL` / `SMOKE_MANAGER_PASSWORD` de l'environnement cloud (jamais dans le dépôt)
+- [ ] Scripts `test:smoke:login`, `test:smoke:session-builder` et `test:smoke:participant` : ils échouent contre la production (bouton cherché en dur avec « Se connecter » alors que la page s'ouvre dans la langue du navigateur, guide de démarrage du nouveau compte non fermé, session jamais lancée avant de chercher le lien du défi). `test:smoke:manager` passe. Les adapter pour qu'ils servent de contrôle après mise en production
 - [x] Fusionner la PR, puis refaire un contrôle rapide en production
 - [x] Démo : la bulle d'aide bleue (« Hide tips ») recouvrait le filtre Dates sur desktop. Corrigé par la PR frontend #128 : la bulle se place à côté du bouton « Créer une session »
 

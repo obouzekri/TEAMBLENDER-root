@@ -95,14 +95,16 @@ Constat : Ahrefs donne une autorité de domaine de 0/100 (aucun lien entrant) et
 
 ### Site public : finir la PR frontend #116
 
-- [ ] Preview Vercel de la PR, en FR et EN, clair et sombre, mobile et desktop :
-  - [ ] `/fr` : section « Pour qui » avec 3 cartes (RH, manager, coach/formateur/Scrum Master), textes lisibles en thème sombre
-  - [ ] `/en/demo` : le compteur affiche « Showing 2 of 2 sessions », le filtre Période a une flèche (plus de « Period+ »)
-  - [ ] Pied de page : `contact@teamblender.io` cliquable, lien LinkedIn vers la page publique
-  - [ ] `/en/politique-confidentialite` redirige vers `/en/confidentialite`
-- [ ] Parcours manager (login → accueil → session builder) et participant (rejoindre → défi en cours) sur la preview, comme le demande le modèle de PR
-- [ ] Approuver et fusionner la PR, puis refaire un contrôle rapide en production
-- [ ] Démo : la bulle d'aide bleue (« Hide tips ») recouvre le filtre Dates sur desktop (vu le 2026-11-24)
+La PR #116 a été fusionnée le 2026-11-24 sans passer par la preview ni par une approbation. Les vérifications ont été faites en production le 2026-11-28.
+
+- [x] Contrôle en production, FR et EN, clair et sombre, mobile et desktop :
+  - [x] `/fr` : section « Pour qui » avec 3 cartes (RH, manager, coach/formateur/Scrum Master), textes lisibles en thème sombre
+  - [x] `/en/demo` : le compteur affiche « Showing 2 of 2 sessions », le filtre Période a une flèche (plus de « Period+ »)
+  - [x] Pied de page : `contact@teamblender.io` cliquable, lien LinkedIn vers la page publique
+  - [x] `/en/politique-confidentialite` redirige vers `/en/confidentialite`
+- [ ] Parcours manager (login → accueil → session builder) et participant (rejoindre → défi en cours) en production : il faut un compte manager de test (`SMOKE_MANAGER_EMAIL` / `SMOKE_MANAGER_PASSWORD`)
+- [x] Fusionner la PR, puis refaire un contrôle rapide en production
+- [x] Démo : la bulle d'aide bleue (« Hide tips ») recouvrait le filtre Dates sur desktop. Corrigé par la PR frontend #128 : la bulle se place à côté du bouton « Créer une session »
 
 ### Offre d'essai : aligner les documents
 

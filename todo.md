@@ -1,4 +1,4 @@
-# Revue plateforme (2026-10-30, mise à jour 2026-11-25)
+﻿# Revue plateforme (2026-10-30, mise à jour 2026-11-25)
 
 ## 🔴 Priorité 1 — Sécurité / paiement
 

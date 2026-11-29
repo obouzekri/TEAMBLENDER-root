@@ -1,4 +1,4 @@
-﻿# Revue plateforme (2026-10-30, mise à jour 2026-11-25)
+# Revue plateforme (2026-10-30, mise à jour 2026-11-25)
 
 ## 🔴 Priorité 1 — Sécurité / paiement
 
@@ -58,6 +58,19 @@
   - [x] Session Builder : test de sauvegarde sous API simulée (autosave, brouillon local, rechargement, lancement), lancé par `npm run test:ux:builder` (frontend #127)
 - [ ] Vercel « Function Storage » à 75 % du quota gratuit (10 Go) (2026-11-04) : les anciennes deployments (surtout les previews) s'accumulent, ~25 Mo de fonctions chacune
   - [ ] Vérifier vers le 2026-11-09 que la purge automatique a bien eu lieu (~150 des 284 deployments) et que Function Storage est retombé vers ~35 % ; sinon `vercel rm <url> --yes`
+
+## 🎨 Design : critique, audit et finitions (reporté le 2026-11-29)
+
+- [ ] Après déploiement du frontend #130 (refonte de la page d'accueil) : tour rapide en FR, EN et AR, clair et sombre, mobile et desktop
+- [ ] Critique et audit design de tout le site (sans rien modifier) : liste classée par gravité, avec fichier et ligne
+  - Mobile et desktop, dans les trois langues (FR, EN, AR)
+  - À chercher : espacements incohérents, alignements, hiérarchie typographique, contrastes, états hover et focus, zones tactiles, textes qui débordent (le français et l'arabe sont plus longs que l'anglais), mise en page RTL de l'arabe
+  - Skills prévus : Impeccable (`critique`, `audit`) s'il est installé, sinon `design:design-critique` et `design:accessibility-review`
+- [ ] Puis corrections (polish) une fois la liste validée
+- [ ] Défauts déjà repérés pendant la refonte de l'accueil
+  - [ ] Pied de page : l'adresse `contact@teamblender.io` est coupée (« contact@teamblender. ») sur desktop
+  - [ ] Mobile (390 px) : la page déborde de 10 px en largeur (`body` à 400 px), déjà présent avant la refonte
+  - [ ] CSS de l'ancienne page d'accueil devenu inutile dans `app/styles/09`, `10`, `16` et `21` (classes `landing-*`) : à retirer
 
 ## 🌍 Langue arabe (AR + RTL) (2026-11-04)
 
